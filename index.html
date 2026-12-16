@@ -284,3 +284,54 @@
                 privacy_title: "隱私權政策 (Privacy Policy)",
                 privacy_intro: "本隱私權政策適用於由 <strong>bruce1689999</strong> 開發並發布於 Google Play 商店的所有行動應用程式與遊戲。",
                 privacy_h1: "1. 資料收集與使用",
+                privacy_p1: "我們尊重並保護所有玩家的個人隱私。除非遊戲功能明確需要（例如雲端存檔或排行榜），否則我們不會主動收集您的個人身分識別資訊。部分免費遊戲可能整合第三方廣告或分析服務（如 Google AdMob、Google Play Services），這些服務可能會依據其隱私權政策收集裝置識別碼以提供服務。",
+                privacy_h2: "2. 兒童隱私保護",
+                privacy_p2: "我們不會在知情的情況下向 13 歲以下兒童收集個人資料。若家長發現孩子在未經同意下提供了相關資訊，請隨時與我們聯繫以進行刪除。",
+                privacy_h3: "3. 政策更新與聯繫",
+                privacy_p3: "本政策可能會隨應用程式更新而修訂。若您對隱私權有任何疑問，請透過下方客服信箱與我們聯繫。",
+                contact_title: "聯絡與支援 (Contact & Support)",
+                contact_desc: "如果您對我們的遊戲有任何建議、問題回報、商務合作或 Google Play 商店支援需求，歡迎隨時透過電子郵件與我們聯繫："
+            },
+            en: {
+                nav_games: "Games",
+                nav_about: "About",
+                nav_privacy: "Privacy Policy",
+                nav_contact: "Contact",
+                hero_desc: "Indie game developer focused on creating fun, accessible, and creative mobile gaming experiences.",
+                hero_btn: "Explore Games",
+                games_title: "Featured Games & Projects",
+                badge_soon: "Coming Soon to Google Play",
+                game1_title: "Casual Arcade Mini-Games",
+                game1_desc: "Easy-to-learn, fast-paced original casual games designed for instant fun anytime, anywhere. Currently in final testing for Google Play release.",
+                badge_dev: "In Development",
+                game2_title: "Creative Simulation & Interactive Games",
+                game2_desc: "Engaging mobile experiences combining storytelling with interactive gameplay mechanics. Stay tuned for upcoming releases.",
+                about_title: "About the Developer",
+                about_desc: "<strong>bruce1689999</strong> is an independent game developer dedicated to crafting high-quality mobile applications and casual games. Our mission is to bring joy and relaxation to everyday life through creative and reliable titles on Google Play.",
+                privacy_title: "Privacy Policy",
+                privacy_intro: "This Privacy Policy applies to all mobile applications and games developed and published on the Google Play Store by <strong>bruce1689999</strong>.",
+                privacy_h1: "1. Information Collection and Use",
+                privacy_p1: "We respect and protect the privacy of our players. We do not collect personally identifiable information unless explicitly required for gameplay features (such as cloud saves or leaderboards). Some games may integrate third-party services (such as Google AdMob or Google Play Services) which may collect device identifiers in accordance with their own privacy policies.",
+                privacy_h2: "2. Children's Privacy",
+                privacy_p2: "We do not knowingly collect personal information from children under the age of 13. If you believe a child has provided personal data without consent, please contact us immediately for removal.",
+                privacy_h3: "3. Changes and Contact",
+                privacy_p3: "We may update this Privacy Policy from time to time. If you have any questions regarding privacy, please reach out to us via the support email below.",
+                contact_title: "Contact & Support",
+                contact_desc: "For game feedback, bug reports, business inquiries, or Google Play app support, please contact us via email:"
+            }
+        };
+
+        let currentLang = 'zh';
+        function toggleLanguage() {
+            currentLang = currentLang === 'zh' ? 'en' : 'zh';
+            document.getElementById('langBtn').textContent = currentLang === 'zh' ? 'English' : '中文';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.innerHTML = translations[currentLang][key];
+                }
+            });
+        }
+    </script>
+</body>
+</html>
