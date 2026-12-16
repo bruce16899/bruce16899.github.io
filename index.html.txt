@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bruce1689999 | Indie Game Developer</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --border: #334155;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+        header {
+            background: rgba(15, 23, 42, 0.9);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: 0.5px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        .lang-btn {
+            background: var(--card-bg);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .lang-btn:hover {
+            background: var(--accent);
+            color: var(--bg-color);
+        }
+        .hero {
+            text-align: center;
+            padding: 5rem 1.5rem 4rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #0f172a;
+            padding: 0.75rem 1.75rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background-color 0.2s;
+        }
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            color: #fff;
+        }
+        .section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 0.75rem;
+        }
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.75rem;
+        }
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+        }
+        .about-box, .contact-box, .privacy-box {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+        .contact-email {
+            display: inline-block;
+            margin-top: 1rem;
+            font-size: 1.1rem;
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .contact-email:hover {
+            text-decoration: underline;
+        }
+        .privacy-content {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .privacy-content h4 {
+            color: var(--text-main);
+            margin: 1rem 0 0.4rem;
+        }
+        footer {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 3rem;
+        }
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.1rem; }
+            .nav-links a { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">bruce1689999</div>
+            <div class="nav-links">
+                <a href="#games" data-i18n="nav_games">遊戲作品</a>
+                <a href="#about" data-i18n="nav_about">關於開發者</a>
+                <a href="#privacy" data-i18n="nav_privacy">隱私權政策</a>
+                <a href="#contact" data-i18n="nav_contact">聯絡我們</a>
+                <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">English</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>bruce1689999</h1>
+        <p data-i18n="hero_desc">專注於打造簡單、有趣且富有創意的行動遊戲與休閒娛樂體驗。</p>
+        <a href="#games" class="btn-primary" data-i18n="hero_btn">探索遊戲作品</a>
+    </section>
+
+    <section id="games" class="section">
+        <h2 class="section-title" data-i18n="games_title">精選遊戲與專案</h2>
+        <div class="games-grid">
+            <div class="card">
+                <span class="badge" data-i18n="badge_soon">即將上架 Google Play</span>
+                <h3 data-i18n="game1_title">休閒動作小遊戲系列</h3>
+                <p data-i18n="game1_desc">輕鬆上手、節奏明快的原創休閒遊戲，隨時隨地享受闖關樂趣。目前正在進行最終測試與商店上架準備。</p>
+            </div>
+            <div class="card">
+                <span class="badge" data-i18n="badge_dev">開發中專案</span>
+                <h3 data-i18n="game2_title">創意模擬與互動遊戲</h3>
+                <p data-i18n="game2_desc">結合豐富劇情與趣味互動機制的全新行動遊戲體驗，敬請期待後續發布消息。</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <h2 class="section-title" data-i18n="about_title">關於開發者</h2>
+        <div class="about-box">
+            <p data-i18n="about_desc">
+                <strong>bruce1689999</strong> 是一位致力於開發高品質行動應用程式與休閒遊戲的獨立遊戲開發者。我們相信好遊戲能為日常生活帶來快樂與放鬆，並持續在 Google Play 平台上推出兼具創意與穩定體驗的作品。
+            </p>
+        </div>
+    </section>
+
+    <section id="privacy" class="section">
+        <h2 class="section-title" data-i18n="privacy_title">隱私權政策 (Privacy Policy)</h2>
+        <div class="privacy-box privacy-content">
+            <p data-i18n="privacy_intro">本隱私權政策適用於由 <strong>bruce1689999</strong> 開發並發布於 Google Play 商店的所有行動應用程式與遊戲。</p>
+            <h4 data-i18n="privacy_h1">1. 資料收集與使用</h4>
+            <p data-i18n="privacy_p1">我們尊重並保護所有玩家的個人隱私。除非遊戲功能明確需要（例如雲端存檔或排行榜），否則我們不會主動收集您的個人身分識別資訊。部分免費遊戲可能整合第三方廣告或分析服務（如 Google AdMob、Google Play Services），這些服務可能會依據其隱私權政策收集裝置識別碼以提供服務。</p>
+            <h4 data-i18n="privacy_h2">2. 兒童隱私保護</h4>
+            <p data-i18n="privacy_p2">我們不會在知情的情況下向 13 歲以下兒童收集個人資料。若家長發現孩子在未經同意下提供了相關資訊，請隨時與我們聯繫以進行刪除。</p>
+            <h4 data-i18n="privacy_h3">3. 政策更新與聯繫</h4>
+            <p data-i18n="privacy_p3">本政策可能會隨應用程式更新而修訂。若您對隱私權有任何疑問，請透過下方客服信箱與我們聯繫。</p>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <h2 class="section-title" data-i18n="contact_title">聯絡與支援 (Contact & Support)</h2>
+        <div class="contact-box">
+            <p data-i18n="contact_desc">如果您對我們的遊戲有任何建議、問題回報、商務合作或 Google Play 商店支援需求，歡迎隨時透過電子郵件與我們聯繫：</p>
+            <a href="mailto:bruce1689999@gmail.com" class="contact-email">📧 bruce1689999@gmail.com</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 bruce1689999. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const translations = {
+            zh: {
+                nav_games: "遊戲作品",
+                nav_about: "關於開發者",
+                nav_privacy: "隱私權政策",
+                nav_contact: "聯絡我們",
+                hero_desc: "專注於打造簡單、有趣且富有創意的行動遊戲與休閒娛樂體驗。",
+                hero_btn: "探索遊戲作品",
+                games_title: "精選遊戲與專案",
+                badge_soon: "即將上架 Google Play",
+                game1_title: "休閒動作小遊戲系列",
+                game1_desc: "輕鬆上手、節奏明快的原創休閒遊戲，隨時隨地享受闖關樂趣。目前正在進行最終測試與商店上架準備。",
+                badge_dev: "開發中專案",
+                game2_title: "創意模擬與互動遊戲",
+                game2_desc: "結合豐富劇情與趣味互動機制的全新行動遊戲體驗，敬請期待後續發布消息。",
+                about_title: "關於開發者",
+                about_desc: "<strong>bruce1689999</strong> 是一位致力於開發高品質行動應用程式與休閒遊戲的獨立遊戲開發者。我們相信好遊戲能為日常生活帶來快樂與放鬆，並持續在 Google Play 平台上推出兼具創意與穩定體驗的作品。",
+                privacy_title: "隱私權政策 (Privacy Policy)",
+                privacy_intro: "本隱私權政策適用於由 <strong>bruce1689999</strong> 開發並發布於 Google Play 商店的所有行動應用程式與遊戲。",
+                privacy_h1: "1. 資料收集與使用",
