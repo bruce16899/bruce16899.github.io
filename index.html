@@ -123,6 +123,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 1.5rem;
+            align-items: stretch;
         }
         .card {
             background-color: var(--card-bg);
@@ -132,6 +133,7 @@
             transition: transform 0.2s;
             display: flex;
             flex-direction: column;
+            height: 100%;
         }
         .card:hover {
             transform: translateY(-4px);
@@ -143,6 +145,11 @@
             border-radius: 10px;
             margin-bottom: 0.9rem;
             border: 1px solid var(--border);
+        }
+        .card-cover-square {
+            object-fit: contain;
+            background-color: #f5f2eb;
+            padding: 0.25rem;
         }
         .badge {
             display: inline-block;
@@ -177,6 +184,7 @@
             font-weight: 700;
             font-size: 0.92rem;
             transition: all 0.2s;
+            margin-top: auto;
         }
         .card-btn:hover {
             background-color: var(--accent);
@@ -246,6 +254,7 @@
         <h2 class="section-title" data-i18n="games_title">精選遊戲與專案</h2>
         <div class="games-grid">
             <div class="card">
+                <img src="app_icon_512.png" alt="大人の療癒繪本" class="card-cover card-cover-square">
                 <span class="badge" data-i18n="badge_soon">即將上架 Google Play</span>
                 <h3 data-i18n="game1_title">大人の療癒繪本</h3>
                 <p data-i18n="game1_desc">專為大人打造的質感數位塗色繪本。搭配莫蘭迪、日系和風與復古油畫等精選色票，在細膩藝術線稿與一鍵填色的靜心時光中，釋放日常壓力、找回內心平靜。</p>
