@@ -1568,6 +1568,9 @@ animate();
   nav.onclick=function(){d.classList.add('active');};
   document.getElementById('btn-mp-close').onclick=function(){d.classList.remove('active');};
 
+  var oldSp=document.getElementById('btn-spin'),spBtn=oldSp.cloneNode(true);oldSp.parentNode.replaceChild(spBtn,oldSp);
+  var oldCl=document.getElementById('btn-close-card'),clBtn=oldCl.cloneNode(true);oldCl.parentNode.replaceChild(clBtn,oldCl);
+
   function upd(){
     if(MP.role==='solo'){nav.textContent='👥 連線同樂';document.getElementById('mp-lobby').style.display='block';document.getElementById('mp-room-info').style.display='none';}
     else{var n=MP.role==='host'?(MP.conns.length+1):MP.cnt;nav.textContent='🟢 房'+MP.code+'('+n+'人)';document.getElementById('mp-lobby').style.display='none';document.getElementById('mp-room-info').style.display='block';document.getElementById('mp-display-code').textContent=MP.code;document.getElementById('mp-peer-count').textContent='🟢 連線中：目前 '+n+' 人在房間內';}
@@ -1578,44 +1581,34 @@ animate();
   }
   function doSpin(slot,who){
     if(isSpinning||STATE.drawnSlots.indexOf(slot)!==-1)return;
-    ensureAudio();isSpinning=true;document.getElementById('btn-spin').disabled=true;
+    ensureAudio();isSpinning=true;spBtn.disabled=true;
     document.getElementById('status-text').textContent='🎲 '+(who||'親友')+' 轉動了發財輪盤！';
     ballState.targetSlot=slot;ballState.active=true;ballState.phase='track';ballState.timer=0;
     ballState.radius=3.78;ballState.y=0.26;ballState.speed=-0.22;wheelSpeed=0.085;
   }
+  function doClose(){
+    document.getElementById('card-modal').classList.remove('active');
+    if(STATE.drawnSlots.length>=18)document.getElementById('round-end-modal').classList.add('active');
+    else spBtn.disabled=false;
+  }
   function onMsg(msg){
     if(!msg||!msg.t)return;
-    if(msg.t==='REQ'&&MP.role==='host'){
-      if(isSpinning)return;var av=new Array();
-      for(var i=0;i<18;i++)if(STATE.drawnSlots.indexOf(i)===-1)av.push(i);
-      if(!av.length)return;var s=av[Math.floor(Math.random()*av.length)];
-      sendAll({t:'SPIN',s:s,w:'親友'});doSpin(s,'親友');
-    }else if(msg.t==='SPIN'){doSpin(msg.s,msg.w);}
+    if(msg.t==='SPIN'){if(MP.role==='host')sendAll(msg);doSpin(msg.s,msg.w);}
+    else if(msg.t==='CLOSE'){if(MP.role==='host')sendAll(msg);doClose();}
     else if(msg.t==='SYNC'){
       STATE=msg.st;MP.cnt=msg.n||2;document.getElementById('card-modal').classList.remove('active');
       document.getElementById('round-end-modal').classList.remove('active');updateUI();rebuildWheelNumbersTexture();upd();
-    }else if(msg.t==='CLOSE'){
-      document.getElementById('card-modal').classList.remove('active');
-      if(STATE.drawnSlots.length>=18)document.getElementById('round-end-modal').classList.add('active');
-      else document.getElementById('btn-spin').disabled=false;
     }
   }
-    var oldSp=document.getElementById('btn-spin'),spBtn=oldSp.cloneNode(true);oldSp.parentNode.replaceChild(spBtn,oldSp);
   spBtn.onclick=function(){
-
     if(MP.role==='solo'){startSpin();return;}
     if(isSpinning)return;var av=new Array();
     for(var i=0;i<18;i++)if(STATE.drawnSlots.indexOf(i)===-1)av.push(i);
     if(!av.length){document.getElementById('round-end-modal').classList.add('active');return;}
-    if(MP.role==='host'){var s=av[Math.floor(Math.random()*av.length)];sendAll({t:'SPIN',s:s,w:'房主'});doSpin(s,'房主');}
-    else{sendAll({t:'REQ'});}
+    var slot=av[Math.floor(Math.random()*av.length)],who=MP.role==='host'?'房主':'親友';
+    sendAll({t:'SPIN',s:slot,w:who});doSpin(slot,who);
   };
-  var oClose=document.getElementById('btn-close-card').onclick;
-  document.getElementById('btn-close-card').onclick=function(){oClose();if(MP.role!=='solo')sendAll({t:'CLOSE'});};
-  var oNext=document.getElementById('btn-next-round').onclick;
-  document.getElementById('btn-next-round').onclick=function(){oNext();if(MP.role==='host')sendAll({t:'SYNC',st:STATE,n:MP.conns.length+1});};
-  var oRep=document.getElementById('btn-replay-round').onclick;
-  document.getElementById('btn-replay-round').onclick=function(){oRep();if(MP.role==='host')sendAll({t:'SYNC',st:STATE,n:MP.conns.length+1});};
+  clBtn.onclick=function(){doClose();if(MP.role!=='solo')sendAll({t:'CLOSE'});};
 
   function hostRoom(){
     if(typeof Peer==='undefined')return alert('連線模組載入中，請稍候2秒再按喔！');
