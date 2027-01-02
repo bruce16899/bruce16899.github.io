@@ -1600,7 +1600,9 @@ animate();
       else document.getElementById('btn-spin').disabled=false;
     }
   }
-  document.getElementById('btn-spin').onclick=function(){
+    var oldSp=document.getElementById('btn-spin'),spBtn=oldSp.cloneNode(true);oldSp.parentNode.replaceChild(spBtn,oldSp);
+  spBtn.onclick=function(){
+
     if(MP.role==='solo'){startSpin();return;}
     if(isSpinning)return;var av=new Array();
     for(var i=0;i<18;i++)if(STATE.drawnSlots.indexOf(i)===-1)av.push(i);
