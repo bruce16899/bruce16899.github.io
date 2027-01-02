@@ -1315,22 +1315,7 @@ document.getElementById("btn-sound").addEventListener("click", (e) => {
 document.getElementById("btn-pack").addEventListener("click", () => {
   const fullHtml = document.documentElement.outerHTML;
   const stateScript = `<script>window.__SAVED_STATE__=${JSON.stringify(STATE)};<\/script>`;
-  const packed = "<!DOCTYPE html>\n" + fullHtml.replace("
-<div class="modal-backdrop" id="mp-modal"><div class="mp-box">
-  <h2 style="margin:0 0 8px;color:#ffe399;font-size:19px;">👥 多人遠端即時連線同樂</h2>
-  <div id="mp-lobby">
-    <div class="mp-sec"><button class="mp-btn" id="btn-mp-host">🏠 建立房間（產生4碼房號）</button></div>
-    <div class="mp-sec"><input class="mp-input" id="mp-join-code" type="tel" maxlength="4" placeholder="4碼房號" />
-    <button class="mp-btn" id="btn-mp-join">🚀 加入房間</button></div>
-  </div>
-  <div id="mp-room-info" style="display:none;" class="mp-sec">
-    <div class="mp-code" id="mp-display-code">----</div><div id="mp-peer-count" style="color:#34d399;font-weight:800;font-size:13px;">🟢 已連線：1 人</div>
-    <div style="margin-top:8px;"><button class="mp-btn" id="btn-mp-invite">📋 複製邀請連結</button><button class="mp-btn sec" id="btn-mp-leave">🚪 離開</button></div>
-  </div>
-  <button class="mp-btn sec" id="btn-mp-close">🔙 返回輪盤</button>
-</div></div>
-<script src="https://unpkg.compeerjs@1.5.2/dist/peerjs.min.js"></script>
-</body>", stateScript + "\n</body>");
+  const packed = "<!DOCTYPE html>\n" + fullHtml.replace("</body>", stateScript + "\n</body>");
   const blob = new Blob([packed], { type: "text/html;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -1551,16 +1536,38 @@ document.getElementById("btn-close-gallery").addEventListener("click", () => {
     act.insertBefore(b,act.firstChild);
   }
 })();
+// 啟動初始化
+if (window.__SAVED_STATE__) {
+  STATE = window.__SAVED_STATE__;
+  updateUI();
+  rebuildWheelNumbersTexture();
+} else {
+  initRound(0, false);
+}
+animate();
 
 ;(function(){
+  var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';document.head.appendChild(s);
+  var d=document.createElement('div');d.className='modal-backdrop';d.id='mp-modal';
+  d.innerHTML='<div class="mp-box"><h2 style="margin:0 0 8px;color:#ffe399;font-size:19px;">👥 多人遠端即時連線同樂</h2>'
+    +'<div id="mp-lobby"><div class="mp-sec"><button class="mp-btn" id="btn-mp-host">🏠 建立房間（產生4碼房號）</button></div>'
+    +'<div class="mp-sec"><input class="mp-input" id="mp-join-code" type="tel" maxlength="4" placeholder="4碼房號" />'
+    +'<button class="mp-btn" id="btn-mp-join">🚀 加入房間</button></div></div>'
+    +'<div id="mp-room-info" style="display:none;" class="mp-sec"><div class="mp-code" id="mp-display-code">----</div>'
+    +'<div id="mp-peer-count" style="color:#34d399;font-weight:800;font-size:13px;">🟢 已連線：1 人</div>'
+    +'<div style="margin-top:8px;"><button class="mp-btn" id="btn-mp-invite">📋 複製邀請連結</button>'
+    +'<button class="mp-btn sec" id="btn-mp-leave">🚪 離開</button></div></div>'
+    +'<button class="mp-btn sec" id="btn-mp-close">🔙 返回輪盤</button></div>';
+  document.body.appendChild(d);
+
   var MP={role:'solo',code:'',peer:null,conns:new Array(),host:null,cnt:1};
   var PFX='cny-roulette-bruce16899-';
   var act=document.querySelector('.top-actions');
   var nav=document.createElement('button');nav.className='btn-tool';nav.textContent='👥 連線同樂';
   if(act)act.insertBefore(nav,act.firstChild);
-  var mod=document.getElementById('mp-modal');
-  nav.onclick=function(){mod.classList.add('active');};
-  document.getElementById('btn-mp-close').onclick=function(){mod.classList.remove('active');};
+  nav.onclick=function(){d.classList.add('active');};
+  document.getElementById('btn-mp-close').onclick=function(){d.classList.remove('active');};
+
   function upd(){
     if(MP.role==='solo'){nav.textContent='👥 連線同樂';document.getElementById('mp-lobby').style.display='block';document.getElementById('mp-room-info').style.display='none';}
     else{var n=MP.role==='host'?(MP.conns.length+1):MP.cnt;nav.textContent='🟢 房'+MP.code+'('+n+'人)';document.getElementById('mp-lobby').style.display='none';document.getElementById('mp-room-info').style.display='block';document.getElementById('mp-display-code').textContent=MP.code;document.getElementById('mp-peer-count').textContent='🟢 連線中：目前 '+n+' 人在房間內';}
@@ -1576,18 +1583,18 @@ document.getElementById("btn-close-gallery").addEventListener("click", () => {
     ballState.targetSlot=slot;ballState.active=true;ballState.phase='track';ballState.timer=0;
     ballState.radius=3.78;ballState.y=0.26;ballState.speed=-0.22;wheelSpeed=0.085;
   }
-  function onMsg(d){
-    if(!d||!d.t)return;
-    if(d.t==='REQ'&&MP.role==='host'){
+  function onMsg(msg){
+    if(!msg||!msg.t)return;
+    if(msg.t==='REQ'&&MP.role==='host'){
       if(isSpinning)return;var av=new Array();
       for(var i=0;i<18;i++)if(STATE.drawnSlots.indexOf(i)===-1)av.push(i);
       if(!av.length)return;var s=av[Math.floor(Math.random()*av.length)];
       sendAll({t:'SPIN',s:s,w:'親友'});doSpin(s,'親友');
-    }else if(d.t==='SPIN'){doSpin(d.s,d.w);}
-    else if(d.t==='SYNC'){
-      STATE=d.st;MP.cnt=d.n||2;document.getElementById('card-modal').classList.remove('active');
+    }else if(msg.t==='SPIN'){doSpin(msg.s,msg.w);}
+    else if(msg.t==='SYNC'){
+      STATE=msg.st;MP.cnt=msg.n||2;document.getElementById('card-modal').classList.remove('active');
       document.getElementById('round-end-modal').classList.remove('active');updateUI();rebuildWheelNumbersTexture();upd();
-    }else if(d.t==='CLOSE'){
+    }else if(msg.t==='CLOSE'){
       document.getElementById('card-modal').classList.remove('active');
       if(STATE.drawnSlots.length>=18)document.getElementById('round-end-modal').classList.add('active');
       else document.getElementById('btn-spin').disabled=false;
@@ -1607,6 +1614,7 @@ document.getElementById("btn-close-gallery").addEventListener("click", () => {
   document.getElementById('btn-next-round').onclick=function(){oNext();if(MP.role==='host')sendAll({t:'SYNC',st:STATE,n:MP.conns.length+1});};
   var oRep=document.getElementById('btn-replay-round').onclick;
   document.getElementById('btn-replay-round').onclick=function(){oRep();if(MP.role==='host')sendAll({t:'SYNC',st:STATE,n:MP.conns.length+1});};
+
   function hostRoom(){
     if(typeof Peer==='undefined')return alert('連線模組載入中，請稍候2秒再按喔！');
     var c=String(Math.floor(1000+Math.random()*9000));if(MP.peer)MP.peer.destroy();
@@ -1625,7 +1633,7 @@ document.getElementById("btn-close-gallery").addEventListener("click", () => {
     if(MP.peer)MP.peer.destroy();MP.peer=new Peer();
     MP.peer.on('open',function(){
       var cn=MP.peer.connect(PFX+c);
-      cn.on('open',function(){MP.role='guest';MP.code=c;MP.host=cn;upd();mod.classList.remove('active');});
+      cn.on('open',function(){MP.role='guest';MP.code=c;MP.host=cn;upd();d.classList.remove('active');});
       cn.on('data',onMsg);
       cn.on('close',function(){alert('房主已關閉房間');leaveRoom();});
     });
@@ -1636,24 +1644,13 @@ document.getElementById("btn-close-gallery").addEventListener("click", () => {
   document.getElementById('btn-mp-leave').onclick=leaveRoom;
   document.getElementById('btn-mp-invite').onclick=function(){
     var u=location.href.split('?')[0].split('#')[0]+'?room='+MP.code;
-    var tx='🧧 快來加入我的《新春 3D 俄羅斯輪盤》連線房間！
-🏠 房號：'+MP.code+'
-👉 點連結直接進房：'+u;
+    var tx='🧧 快來加入我的《新春 3D 俄羅斯輪盤》連線房間！\n🏠 房號：'+MP.code+'\n👉 點連結直接進房：'+u;
     if(navigator.clipboard)navigator.clipboard.writeText(tx).then(function(){alert('✅ 已複製房號與連結！');});
     else prompt('請複製邀請訊息：',tx);
   };
   var rm=new URLSearchParams(location.search).get('room');
-  if(rm&&/^d{4}$/.test(rm))setTimeout(function(){joinRoom(rm);},600);
+  if(rm&&/^\d{4}$/.test(rm))setTimeout(function(){joinRoom(rm);},700);
 })();
-// 啟動初始化
-if (window.__SAVED_STATE__) {
-  STATE = window.__SAVED_STATE__;
-  updateUI();
-  rebuildWheelNumbersTexture();
-} else {
-  initRound(0, false);
-}
-animate();
 </script>
 </body>
 </html>
